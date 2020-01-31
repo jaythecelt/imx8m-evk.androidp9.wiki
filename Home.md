@@ -23,7 +23,7 @@ When running on Windows, be sure to run the command line as administrator.
 
 
 ### What success looks like
-![](http://tinyurl.com/qkadxva)
+![](https://s3.amazonaws.com/awesomescreenshot/upload//191930/5e7cab44-29b5-4698-4f7b-a5f6cbb51cbb.png?AWSAccessKeyId=AKIAJSCJQ2NM3XLFPVKA&Expires=1580454681&Signature=pIJRMMeT8Mlacb6Rvmi85G%2BzZj8%3D)
 
 
 
