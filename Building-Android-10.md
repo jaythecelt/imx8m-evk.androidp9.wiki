@@ -1,10 +1,29 @@
 # 1 Overview
-- Start with the NXP i.mx8 Android™ User's Guide Rev. android-10.0.0_2.3.0 — 15 July 2020.  It's available on this repository.
-- Follow this document to build Android from the source.
-- I'm running Ubuntu 18.04 on my host machine
+- This page describes how I setup my host Linux machine, built and deployed Android 10 on the IMX8M-EVK Rev B.
+- My host is Ubuntu 18.04 on an Intel NUC.
+- I mostly followed the NXP i.mx8 Android™ User's Guide Rev. android-10.0.0_2.3.0 — 15 July 2020.  It's available on this repository.
+> https://developer.ridgerun.com/wiki/index.php?title=IMX8/iMX8MEVK/Android/Building_Android is also a good reference  
+- **Note**: This wiki describes the steps I performed for my particular use case.  Your mileage may vary.
+
+Useful Links:
+- [i.MX Software and Development Tools ](https://www.nxp.com/design/software/embedded-software/i-mx-software:IMX-SW)
+
+
   
 # 2 Preparation
 ## 2.1 Setting up your computer
+
+- Create the folder structure on the host.  This is what I used, you can use whatever structure makes sense for you:
+```
+~/imx8/evk
+~/imx8/evk/android10
+```
+- Install the docs in this repo:  
+```
+git init
+git clone https://github.com/jaythecelt/imx8m-evk.androidp9.git
+```
+ 
 - Install the packages on the Android website http://source.android.com/source/initializing.html 
   - `sudo apt-get install git-core gnupg flex bison build-essential zip curl zlib1g-dev gcc-multilib g++-multilib libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig`
   
@@ -28,6 +47,48 @@ udev rules: The android-sdk-platform-tools-common package contains a community-m
 ```
 apt-get install android-sdk-platform-tools-common
 ```
+  
+- Back to the **Android Users' Guide**
+- Install:
+```
+sudo apt-get install uuid uuid-dev
+sudo apt-get install zlib1g-dev liblz-dev
+sudo apt-get install liblzo2-2 liblzo2-dev
+sudo apt-get install lzop
+sudo apt-get install git-core curl
+sudo apt-get install u-boot-tools
+sudo apt-get install mtd-utils
+sudo apt-get install android-tools-fsutils
+sudo apt-get install openjdk-8-jdk
+sudo apt-get install device-tree-compiler
+sudo apt-get install gdisk
+sudo apt-get install m4
+sudo apt-get install libz-dev
+sudo apt-get install bison
+sudo apt-get install flex
+sudo apt-get install libssl-dev
+sudo apt-get install gcc-multilib
+```
+  
+Update the default Java version:
+```
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+```
+  
+- If needed, set the creds for git:
+  - `git config --global user.name "<user-name>"`
+  - `git config --global user.email "<email>"`
+  - `git config --global user.password "<password>"`
+
+ 
+# 3 Build Android 10
+## Gitting i.MX Android release source code
+All of the git repos for Android are [here](https://android.googlesource.com/), but we're only interested in the source for Android 10 on the imx8m-evk.  Download the following (from the [EVK site](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/evaluation-kit-for-the-i-mx-8m-applications-processor:MCIMX8M-EVK), under 'Software'.  You'll need an NXP account for this):  
+- [Q10.0.0_2.3.0_ANDROID_SOURCE](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_ANDROID_SOURCE&appType=license)
+- [Q10.0.0_2.3.0_DEMO_8MQ](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_DEMO_8MQ&appType=license)
+
+_You don't need the last one, but download for fun_
 
 
 
