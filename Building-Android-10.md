@@ -86,9 +86,11 @@ sudo update-alternatives --config javac
 ## Gitting i.MX Android release source code
 All of the git repos for Android are [here](https://android.googlesource.com/), but we're only interested in the source for Android 10 on the imx8m-evk.  Download the following (from the [EVK site](https://www.nxp.com/design/development-boards/i-mx-evaluation-and-development-boards/evaluation-kit-for-the-i-mx-8m-applications-processor:MCIMX8M-EVK), under 'Software'.  You'll need an NXP account for this):  
 - [Q10.0.0_2.3.0_ANDROID_SOURCE](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_ANDROID_SOURCE&appType=license)
-- [Q10.0.0_2.3.0_DEMO_8MQ](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_DEMO_8MQ&appType=license)
+- [Q10.0.0_2.3.0_DEMO_8MQ](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_DEMO_8MQ&appType=license)  
+  
+**Note**: _The_ `Q10.0.0_2.3.0_ANDROID_SOURCE` _file was downloaded as_ `imx-android-10.0.0_2.3.0.tar.gz` _and_ `Q10.0.0_2.3.0_DEMO_8MQ` _was downloaded as_ `android-10.0.0_2.3.0_image_8mqevk.tar.gz`.  _Not sure why the names don't match, but I renamed them to_ `Q10.0.0_2.3.0_ANDROID_SOURCE and Q10.0.0_2.3.0_DEMO_8MQ` _respectively so that they match the NXP docs_. 
 
-_You don't need the last one, but download for fun_
+**Note**: _You don't need Q10.0.0_2.3.0_DEMO_8MQ, but download it anyway_
 
 
 
