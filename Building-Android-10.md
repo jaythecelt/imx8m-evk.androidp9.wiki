@@ -88,9 +88,43 @@ All of the git repos for Android are [here](https://android.googlesource.com/), 
 - [Q10.0.0_2.3.0_ANDROID_SOURCE](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_ANDROID_SOURCE&appType=license)
 - [Q10.0.0_2.3.0_DEMO_8MQ](https://www.nxp.com/webapp/Download?colCode=Q10.0.0_2.3.0_DEMO_8MQ&appType=license)  
   
-**Note**: _The_ `Q10.0.0_2.3.0_ANDROID_SOURCE` _file was downloaded as_ `imx-android-10.0.0_2.3.0.tar.gz` _and_ `Q10.0.0_2.3.0_DEMO_8MQ` _was downloaded as_ `android-10.0.0_2.3.0_image_8mqevk.tar.gz`.  _Not sure why the names don't match, but I renamed them to_ `Q10.0.0_2.3.0_ANDROID_SOURCE and Q10.0.0_2.3.0_DEMO_8MQ` _respectively so that they match the NXP docs_. 
-
+**Note**: _The_ `Q10.0.0_2.3.0_ANDROID_SOURCE` _file was downloaded as_ `imx-android-10.0.0_2.3.0.tar.gz` _and_ `Q10.0.0_2.3.0_DEMO_8MQ` _was downloaded as_ `android-10.0.0_2.3.0_image_8mqevk.tar.gz`.  
+_Not sure why the names don't match, but I renamed them to_ `Q10.0.0_2.3.0_ANDROID_SOURCE and Q10.0.0_2.3.0_DEMO_8MQ` _respectively ... 
+just because the former are clearer names than the latter ... just be aware of the discrepancy_.  
 **Note**: _You don't need Q10.0.0_2.3.0_DEMO_8MQ, but download it anyway_
+  
+> `Q10.0.0_2.3.0_ANDROID_SOURCE.tar.gz` == `imx-android-10.0.0_2.3.0.tar.gz`  
+> `Q10.0.0_2.3.0_DEMO_8MQ.tar.gz`       == `android-10.0.0_2.3.0_image_8mqevk.tar.gz`.  
+
+
+```
+cd ~/imx8/evk/android10
+tar xzvf zip/Q10.0.0_2.3.0_ANDROID_SOURCE.tar.gz
+```
+The i.MX Android release source code consists of three parts:  
+- NXP i.MX public source code, which is maintained in the [CodeAurora Forum repository](https://www.codeaurora.org/projects/i-mx).
+- AOSP Android public source code, which is maintained in [android.googlesource.com](https://android.googlesource.com/).
+- NXP i.MX Android proprietary source code package, which is maintained in www.NXP.com
+  
+## Setup the build
+Run these to set up the build:
+```
+cd ~/imx8/evk/android10
+mkdir bin
+curl https://storage.googleapis.com/git-repo-downloads/repo > ./bin/repo
+chmod a+x ./bin/repo
+export PATH=${PATH}:~/imx8/evk/android10/bin
+source ./imx-android-10.0.0_2.3.0/imx_android_setup.sh
+```
+By default, the imx_android_setup.sh script will create the source code build environment in the
+folder _<current-folder>_/android_build  
+  
+${MY_ANDROID} will be referred as the i.MX Android source code root directory in all i.MX Andorid
+release documentation.  
+```
+$ export MY_ANDROID=`pwd`/android_build
+```
+
 
 
 
