@@ -122,8 +122,41 @@ folder _<current-folder>_/android_build
 ${MY_ANDROID} will be referred as the i.MX Android source code root directory in all i.MX Andorid
 release documentation.  
 ```
-$ export MY_ANDROID=`pwd`/android_build
+cd .. # to ~/imx8/evk/android10
+export MY_ANDROID=`pwd`/android_build
+cd android_build # Back to ~/imx8/evk/android10/android_build
 ```
+
+***
+
+### I don't know what this means ... diff --git says the --git option does not exist.  
+> In the imx_android_setup.sh script, a .xml file which contains the code repository information is specified. Code
+> repository revision is specified with the release tag in this file. The release tag should not be moved when the code
+> is externally released, so no matter when the imx_android_setup.sh is executed, the working area of code
+> repositories synchronized by this script are the same.
+> If i.MX Android team has critical fixes on the released code, another .xml file is created to help customers to
+> synchronize the code. Then customers need to modify the imx_android_setup.sh. For this release, make the
+> following changes on the script:  
+```
+diff --git a/imx_android_setup.sh b/imx_android_setup.sh
+index 324ec67..4618679 100644
+--- a/imx_android_setup.sh
++++ b/imx_android_setup.sh
+@@ -26,7 +26,7 @@ if [ ! -d "$android_builddir" ]; then
+ # Create Android build directory if it does not exist.
+ mkdir "$android_builddir"
+ cd "$android_builddir"
+- repo init -u https://source.codeaurora.org/external/imx/imx-manifest.git -
+b imx-android-10 -m imx-android-10.0.0_2.3.0.xml
++ repo init -u https://source.codeaurora.org/external/imx/imx-manifest.git -
+b imx-android-10 -m rel_android-10.0.0_2.3.0.xml
+ rc=$?
+ if [ "$rc" != 0 ]; then
+ echo "---------------------------------------------------"
+```
+
+***
+
 
 
 
